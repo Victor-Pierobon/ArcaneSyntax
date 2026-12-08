@@ -1,4 +1,4 @@
-# Guia de arte
+g# Guia de arte
 
 Como produzir a arte do ArcaneSyntax sem retrabalho. Vale para arte feita à mão, assets comprados e conceitos gerados por IA.
 

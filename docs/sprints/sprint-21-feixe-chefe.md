@@ -72,6 +72,7 @@ O que mais pesou não foi o chefe: foi a magia mais cara (a luta pede 66 de mana
 | --- | --- | --- |
 | Projéteis e orbes morriam nas plataformas: na arena, o mago que fugia das marcas para baixo de uma plataforma não acertava mais o chefe (decisão da Sprint 17 que virou problema) | Registro dos golpes na medição da COM-095 | `test_COM_092_tiros_atravessam_plataformas` (vermelho → verde: plataformas numa camada própria) |
 | Nenhum teste dizia quanto tempo o meditar dura (a mudança de 0,5 para 1 s passaria sem nada falhar) | Ao montar a mutação | `test_MAG_007_meditar_dura_1_segundo` |
+| O próprio `test_MAG_007_meditar_dura_1_segundo` media no relógio (`Time.get_ticks_msec`) uma espera em tempo de jogo: logo depois de carregar a sala, a física recupera o atraso e 1 s de jogo passava em ~0,88 s, e o teste falhava conforme a máquina (2026-10-31) | Suíte inteira depois da leva de arte do chefe; falhava igual sem a arte nova | O mesmo teste, que agora conta os passos de física (falhava 4 de 4 vezes; passa 3 de 3) |
 
 Também: o teste "sem orbe onde a fase não pede" (COM-097) foi escrito primeiro só lendo o balanceamento; reescrito para testar o comportamento. E, de novo, escrevi a `BeamRule` junto com o teste; tirei o código, confirmei o vermelho e devolvi.
 

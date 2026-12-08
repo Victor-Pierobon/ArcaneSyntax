@@ -22,6 +22,8 @@ O Victor não desenha os sprites e tem uma cota de **40 gerações por mês** no
 2. Tipos de item:
    - `imagem`: uma imagem gerada do texto (`prompt`), no `tamanho` [largura, altura] (custa ~1 geração). Com `gerar` [largura, altura], o PixelLab desenha nesse tamanho e a ferramenta recorta o meio no `tamanho`: serve para quadros que a API não aceita, como o pilar do chefe (16×64; lado menor que 32 só vale em imagem quadrada).
    - `animacao`: anima a imagem do item `de` com a `acao` em `quadros` quadros (par, de 4 a 16; custa ~1 geração até 64 px, mais em quadros maiores: o item diz o `custo` estimado). Com `inverter: true`, os quadros ficam na ordem contrária: a animação sempre começa na imagem pronta, então o que **aparece** (o pilar que sobe do chão) é pedido sumindo e invertido.
+   - `subir`: monta aqui, sem geração, `quadros` quadros da imagem `de` saindo do chão: no quadro *k* (de 1 a *n*) ela fica *altura × (n − k) / n* px abaixo do lugar, cortada na borda de baixo; o último é a imagem inteira. A IA não fez o pilar do chefe subir (nem pedido afundando e invertido).
+   - `pulsar`: monta aqui, sem geração, `quadros` quadros da imagem `de` com as cores da rampa da `escola` subindo 0, 1, 2… até a metade e voltando (mais claras, depois de volta), presas no fim da rampa; o resto não muda. Serve para brilho em laço, como a marca do pilar.
    - `troca_cor`: copia o item `de` girando a cor para a `matiz` (0 a 360) e não custa geração. É assim que saem as variantes de elemento (`projetil_gelo` a partir do `projetil_fogo`).
 3. Um item só roda quando o item `de` está **pronto** ou **aprovado**.
 4. Item com `aprovar: true` para em **revisar** depois de gerado; os que dependem dele esperam o `aprovar <id>`. As bases dos personagens usam isso, para uma base ruim não estragar várias animações.
@@ -50,7 +52,8 @@ O Victor não desenha os sprites e tem uma cota de **40 gerações por mês** no
 ### Arquivos
 
 15. A chave da API vem da variável de ambiente `PIXELLAB_API_TOKEN`; nunca fica em arquivo do projeto. No Windows, o valor gravado pelo `setx` (registro do usuário) vale mais que o herdado pelo processo, que pode ser de uma chave antiga.
-16. Estado em `art/ia/estado.json`; imagens brutas (como vieram da API) em `art/ia/brutos/`.
+16. Estado em `art/ia/estado.json`; imagens brutas (como vieram da API) em `art/ia/brutos/`. Se o Windows negar a troca do arquivo por um instante (antivírus ou indexador lendo), a ferramenta tenta de novo algumas vezes antes de desistir.
+17. A mensagem de cada item conta os quadros pelo quadro do contrato (o pilar tem 16×64), não supondo quadro quadrado.
 
 ## Critérios de aceite
 
@@ -139,6 +142,30 @@ O Victor não desenha os sprites e tem uma cota de **40 gerações por mês** no
 
 - **Dado** uma animação com `inverter: true`
 - **Então** o último quadro instalado é o primeiro que a API devolveu (a imagem pronta)
+
+### ART-118 — Estado gravado mesmo com o arquivo preso por um instante
+
+- **Dado** que a troca do `estado.json` falha uma vez com acesso negado
+- **Então** a ferramenta tenta de novo e o estado fica gravado
+- Regressão (2026-10-31): no meio da leva do chefe, o Windows negou a troca do arquivo e a fila caiu depois de 20 itens, com `chefe/mover_planta` instalado sem registro.
+
+### ART-119 — Quadros contados pelo contrato
+
+- **Dado** a tira do pilar (4 quadros de 16×64)
+- **Então** a mensagem diz "4 quadro(s)"
+- Regressão (2026-10-31): a mensagem dizia "1 quadro(s)" (e "0" na base), porque dividia a largura pela altura.
+
+### ART-120 — Subir do chão sem geração
+
+- **Dado** uma imagem 16×64 e um item `subir` com 4 quadros
+- **Então** sai uma tira 64×64; no quadro 1 só os 16 px de cima da imagem aparecem, encostados no fundo; o quadro 4 é a imagem inteira
+- **E** o item não custa geração e não chama a API
+
+### ART-121 — Pulsar sem geração
+
+- **Dado** uma imagem com um pixel na cor 1 da rampa de fogo e outro de pedra, e um item `pulsar` com 4 quadros
+- **Então** o pixel de fogo vai para as cores 1, 2, 3 e 2 da rampa; o de pedra não muda
+- **E** o item não custa geração
 
 ### ART-117 — A chave nova do `setx` vale na hora
 

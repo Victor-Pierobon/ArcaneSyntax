@@ -431,7 +431,7 @@ class ClienteDoPilar(ClienteFalso):
 
     def criar_imagem(self, descricao, tamanho, opcoes):
         self.chamadas.append(("imagem", tuple(tamanho)))
-        img = bloco(tuple(tamanho), 12, 4, 19, tamanho[1] - 3)
+        img = bloco(tuple(tamanho), min(12, tamanho[0] - 6), 4, min(19, tamanho[0] - 3), tamanho[1] - 3)
         img.putpixel((0, 10), (255, 255, 255, 255))
         img.putpixel((tamanho[0] - 1, 10), (255, 255, 255, 255))
         return img, 1
@@ -496,3 +496,77 @@ def test_ART_117_chave_do_registro_vale_mais_que_a_do_processo(monkeypatch):
     assert gerar.token() == "nova"
     monkeypatch.setattr(gerar, "chave_do_registro", lambda: "")
     assert gerar.token() == "antiga"
+
+
+# ART-118 — Regressão (2026-10-31): o Windows negou a troca do estado.json e a fila caiu no meio do chefe.
+def test_ART_118_estado_gravado_mesmo_com_acesso_negado_uma_vez(tmp_path, monkeypatch):
+    import gerar
+
+    monkeypatch.setattr(gerar, "ESTADO", tmp_path / "ia/estado.json")
+    monkeypatch.setattr(gerar.time, "sleep", lambda _s: None)
+    original = Path.replace
+    falhas = []
+
+    def replace_que_falha_uma_vez(self, alvo):
+        if not falhas:
+            falhas.append(1)
+            raise PermissionError(5, "Access is denied")
+        return original(self, alvo)
+
+    monkeypatch.setattr(Path, "replace", replace_que_falha_uma_vez)
+    gerar.gravar_estado({"a": {"situacao": "pronto"}})
+    assert json.loads((tmp_path / "ia/estado.json").read_text(encoding="utf-8")) == {"a": {"situacao": "pronto"}}
+
+
+# ART-119 — Regressão (2026-10-31): o pilar (16×64) aparecia como "1 quadro(s)" e a base como "0".
+def test_ART_119_quadros_contados_pelo_contrato(tmp_path, monkeypatch, capsys):
+    import gerar
+
+    _usar_fila(gerar, tmp_path, monkeypatch, PILAR, ClienteDoPilar())
+    assert gerar.main(["rodar"]) == 0
+    saida = capsys.readouterr().out
+    assert "pilar_base: pronto (1 quadro(s)" in saida
+    assert "chefe/pilar: pronto (4 quadro(s)" in saida
+
+
+# ART-120
+def test_ART_120_subir_sai_do_chao():
+    img = Image.new("RGBA", (16, 64), (0, 0, 0, 0))
+    for y in range(64):
+        img.putpixel((8, y), (200, 100, 50, 255) if y < 16 else (90, 90, 90, 255))
+    tira = sprites.subir(img, 4)
+    assert tira.size == (64, 64)
+    quadros = sprites.quadros_da_tira(tira, (16, 64))
+    assert quadros[0].getchannel("A").getbbox() == (8, 48, 9, 64)
+    assert quadros[0].getpixel((8, 48)) == (200, 100, 50, 255)  # a ponta aparece primeiro
+    assert list(sprites.pixels(quadros[3])) == list(sprites.pixels(img))
+
+
+# ART-121
+def test_ART_121_pulsar_sobe_e_desce_na_rampa():
+    rampa = ["#B94336", "#D65C38", "#F07842", "#F2A64A", "#FFD071", "#FFE3A1"]
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    img.putpixel((3, 3), sprites.cor(rampa[1]) + (255,))
+    img.putpixel((5, 5), (90, 90, 90, 255))
+    quadros = sprites.quadros_da_tira(sprites.pulsar(img, rampa, 4), (16, 16))
+    assert [q.getpixel((3, 3))[:3] for q in quadros] == [sprites.cor(rampa[i]) for i in (1, 2, 3, 2)]
+    assert {q.getpixel((5, 5)) for q in quadros} == {(90, 90, 90, 255)}
+
+
+def test_ART_120_121_montados_sem_api_e_sem_custo(tmp_path, monkeypatch):
+    import gerar
+
+    falso = ClienteDoPilar()
+    itens = [
+        {"id": "pilar_base", "tipo": "imagem", "tamanho": [16, 64], "gerar": [32, 64], "prompt": "p", "escola": "fogo"},
+        {"id": "chefe/pilar", "tipo": "subir", "de": "pilar_base", "quadros": 4},
+        {"id": "aviso_base", "tipo": "imagem", "tamanho": [16, 16], "prompt": "p", "escola": "fogo"},
+        {"id": "chefe/aviso", "tipo": "pulsar", "de": "aviso_base", "quadros": 4},
+    ]
+    assert sprites.validar_fila(itens, nomes_do_contrato(), sprites.carregar_config(PASTA / "fila.json")["escolas"]) == []
+    assert sprites.custo(itens[1]) == 0 and sprites.custo(itens[3]) == 0
+    _usar_fila(gerar, tmp_path, monkeypatch, itens, falso)
+    assert gerar.main(["rodar"]) == 0
+    assert [c[0] for c in falso.chamadas] == ["imagem", "imagem"]  # nenhuma animação pedida à API
+    assert Image.open(tmp_path / "assets/chefe/pilar.png").size == (64, 64)
+    assert Image.open(tmp_path / "assets/chefe/aviso.png").size == (64, 16)

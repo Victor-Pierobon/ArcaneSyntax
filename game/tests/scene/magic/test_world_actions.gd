@@ -97,11 +97,16 @@ func test_MAG_007_meditar_segura_o_mago_parado() -> void:
 
 
 ## Sprint 21: meditar leva 1 s (era 0,5): recuperar mana custa tempo.
+## Regressão (2026-10-31): medido no relógio, dava 0,88 s quando a física recuperava o atraso
+## da carga da sala; a meditação conta tempo de jogo, então o teste conta passos de física.
 func test_MAG_007_meditar_dura_1_segundo() -> void:
 	await _start("sala_aberta")
-	var start := Time.get_ticks_msec()
+	var steps := [0]
+	var count := func() -> void: steps[0] += 1
+	get_tree().physics_frame.connect(count)
 	await _play([{"tipo": "meditar", "linha": 1}])
-	var seconds := (Time.get_ticks_msec() - start) / 1000.0
+	get_tree().physics_frame.disconnect(count)
+	var seconds := float(steps[0]) / Engine.physics_ticks_per_second
 	assert_float(seconds).is_between(0.95, 1.3)
 
 

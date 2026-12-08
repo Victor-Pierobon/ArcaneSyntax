@@ -383,6 +383,9 @@ func test_COM_096_chefe_usa_a_arte() -> void:
 	assert_bool(await _until(func() -> bool: return pillar.risen, 120)).is_true()
 	assert_bool(pillar.column_art.visible).is_true()
 	assert_bool(pillar.column.visible).is_false()
+	# Regressão (2026-10-31): a subida tocava escondida, junto com a marca, e o pilar surgia inteiro.
+	assert_bool(pillar.column_art.is_playing()).is_true()
+	assert_int(pillar.column_art.frame).is_equal(0)
 	_hit_to(boss, "gelo", 60)
 	await _seconds(1.7)
 	assert_str(boss.art_sprite.animation).is_equal("parado_gelo")

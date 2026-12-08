@@ -147,6 +147,7 @@ Arte, animação e música definitivas (a arte entra pelo contrato quando chegar
 - **Dado** a arte de teste `chefe/parado_fogo`, `chefe/orbe_fogo`, `chefe/parado_gelo`, `chefe/aviso`, `chefe/pilar` e `chefe/orbe_voando_fogo`
 - **Então** o chefe aparece com a arte (sem o retângulo) tocando `parado_fogo`; no aviso do leque toca `orbe_fogo`; os orbes, as marcas e os pilares usam a arte deles
 - **E** na fase 2, sem `troca` nem `orbe_gelo`, ele cai para `parado_gelo`
+- **E** o pilar toca a animação dele do primeiro quadro quando sobe, não quando a marca aparece. Regressão (2026-10-31): o `ArtLibrary.sprite` já começa tocando; o pilar, criado escondido junto com a marca, terminava a subida antes de aparecer e surgia inteiro.
 
 ### COM-093 — A arena
 

@@ -16,6 +16,7 @@ import argparse
 import json
 import os
 import sys
+import time
 from datetime import datetime
 from pathlib import Path
 
@@ -52,7 +53,14 @@ def gravar_estado(estado):
     ESTADO.parent.mkdir(parents=True, exist_ok=True)
     tmp = ESTADO.with_suffix(".tmp")
     tmp.write_bytes(json.dumps(estado, ensure_ascii=False, indent=2).encode("utf-8"))
-    tmp.replace(ESTADO)
+    for tentativa in range(10):  # regra 16: antivírus ou indexador pode prender o arquivo por um instante
+        try:
+            tmp.replace(ESTADO)
+            return
+        except PermissionError:
+            if tentativa == 9:
+                raise
+            time.sleep(0.5)
 
 
 def salvar(img, caminho):
@@ -169,6 +177,12 @@ def rodar_item(cliente, fila, item, config, estado):
         img, gasto = fazer_imagem(cliente, item, config)
     elif tipo == "animacao":
         img, gasto = fazer_animacao(cliente, item, config)
+    elif tipo == "subir":
+        img, gasto = sprites.subir(primeiro_quadro(Image.open(PRONTOS / nome(item["de"])).convert("RGBA")), item["quadros"]), 0
+    elif tipo == "pulsar":
+        base = primeiro_quadro(Image.open(PRONTOS / nome(item["de"])).convert("RGBA"))
+        rampa = config["escolas"][sprites.raiz(fila, i).get("escola")]
+        img, gasto = sprites.pulsar(base, rampa, item["quadros"]), 0
     else:
         img, gasto = fazer_troca(fila, item, config)
     salvar(img, PRONTOS / nome(i))
@@ -183,7 +197,8 @@ def rodar_item(cliente, fila, item, config, estado):
     if sprites.instalavel(item):
         registro["arquivo"] = str(instalar(fila, item, img).relative_to(RAIZ))
     estado[i] = registro
-    quadros = img.width // img.height if img.height else 0
+    largura = sprites.quadro_do_item(fila, i)[0]  # regra 17: o quadro pode não ser quadrado (pilar)
+    quadros = img.width // largura
     print(f"  {i}: {registro['situacao']} ({quadros} quadro(s), gasto {registro['gasto']})")
     if item.get("aprovar"):
         print(f"    Veja {registro['previa']}. Gostou: aprovar {i}. Não gostou: refazer {i}.")
@@ -302,7 +317,7 @@ def cmd_relimpar(args):
     fila = sprites.carregar_fila(FILA)
     estado = ler_estado()
     item = sprites.por_id(fila).get(args.id)
-    if item is None or item["tipo"] == "troca_cor":
+    if item is None or item["tipo"] in sprites.LOCAIS:
         sys.exit(f"{args.id}: só imagem ou animação da fila")
     bruto = Image.open(BRUTOS / nome(args.id)).convert("RGBA")
     if item["tipo"] == "imagem":

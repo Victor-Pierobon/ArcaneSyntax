@@ -8,7 +8,8 @@ from pathlib import Path
 
 from PIL import Image
 
-TIPOS = ("imagem", "animacao", "troca_cor")
+TIPOS = ("imagem", "animacao", "troca_cor", "subir", "pulsar")
+LOCAIS = ("troca_cor", "subir", "pulsar")  # montados aqui, sem geração
 FEITOS = ("pronto", "aprovado")
 TELA_MINIMA = 32
 
@@ -77,7 +78,7 @@ def raiz(fila, item_id):
 
 
 def custo(item):
-    if item["tipo"] == "troca_cor":
+    if item["tipo"] in LOCAIS:
         return 0
     return item.get("custo", 1)
 
@@ -135,6 +136,11 @@ def validar_fila(fila, nomes, escolas=None):
             origem = raiz(fila, base).get("escola")
             if origem not in escolas or item.get("escola") not in escolas:
                 problemas.append(f"{i}: troca_cor precisa de 'escola' no item e na base ({origem})")
+        if item.get("tipo") == "pulsar" and escolas is not None and not problemas_de_raiz(fila, base, vistos):
+            if raiz(fila, base).get("escola") not in escolas:
+                problemas.append(f"{i}: pulsar precisa de 'escola' na base")
+        if item.get("tipo") in ("subir", "pulsar") and item.get("quadros", 0) < 2:
+            problemas.append(f"{i}: {item['tipo']} precisa de 2 quadros ou mais")
         vistos.add(i)
         if instalavel(item):
             if i not in nomes:
@@ -303,6 +309,32 @@ def trocar_escola(img, origem, destino):
     out = Image.new("RGBA", img.size)
     out.putdata(dados)
     return out
+
+
+def subir(img, quadros):
+    """Tipo `subir`: a imagem sai do chão; no quadro k (1..n) fica altura·(n−k)/n px abaixo, cortada embaixo."""
+    saida = []
+    for k in range(1, quadros + 1):
+        quadro = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        quadro.paste(img, (0, img.height * (quadros - k) // quadros))
+        saida.append(quadro)
+    return tira(saida)
+
+
+def pulsar(img, rampa, quadros):
+    """Tipo `pulsar`: as cores da rampa sobem 0, 1, 2… até a metade e voltam; o resto não muda."""
+    rampa = [cor(c) for c in rampa]
+    indice = {c: n for n, c in enumerate(rampa)}
+    fonte = pixels(img.convert("RGBA"))
+    saida = []
+    for k in range(quadros):
+        passo = min(k, quadros - k)
+        dados = [(*rampa[min(indice[(r, g, b)] + passo, len(rampa) - 1)], a) if a and (r, g, b) in indice
+                 else (r, g, b, a) for r, g, b, a in fonte]
+        quadro = Image.new("RGBA", img.size)
+        quadro.putdata(dados)
+        saida.append(quadro)
+    return tira(saida)
 
 
 def quadros_da_tira(img, quadro):

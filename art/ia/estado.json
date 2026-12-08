@@ -413,13 +413,25 @@
     "arquivo": "game\\assets\\magia\\meditar.png"
   },
   "objetos/porta_abrindo": {
-    "situacao": "pendente"
+    "situacao": "pronto",
+    "gasto": 1.0,
+    "quando": "2026-10-31T16:25:31",
+    "previa": "art\\ia\\previa\\objetos__porta_abrindo.png",
+    "arquivo": "game\\assets\\objetos\\porta_abrindo.png"
   },
   "objetos/bau_abrindo": {
-    "situacao": "pendente"
+    "situacao": "pronto",
+    "gasto": 1.0,
+    "quando": "2026-10-31T16:24:10",
+    "previa": "art\\ia\\previa\\objetos__bau_abrindo.png",
+    "arquivo": "game\\assets\\objetos\\bau_abrindo.png"
   },
   "objetos/placa": {
-    "situacao": "pendente"
+    "situacao": "pronto",
+    "gasto": 1.0,
+    "quando": "2026-10-31T16:25:55",
+    "previa": "art\\ia\\previa\\objetos__placa.png",
+    "arquivo": "game\\assets\\objetos\\placa.png"
   },
   "guardiao/escudo_planta": {
     "situacao": "pronto",
@@ -429,49 +441,182 @@
     "arquivo": "game\\assets\\guardiao\\escudo_planta.png"
   },
   "chefe_base": {
-    "situacao": "erro",
-    "erro": "HTTP 402 em /create-image-pixen: {\"detail\":\"We're seeing long queues right now and free generations are temporarily unavailable. A subscription or credits work immediately. Questions? Tell us on Discord.\"}"
+    "situacao": "aprovado",
+    "gasto": 1.0,
+    "quando": "2026-10-31T16:02:07",
+    "previa": "art\\ia\\previa\\chefe_base.png",
+    "arquivo": null
   },
   "chefe/parado_planta": {
-    "situacao": "pendente"
+    "situacao": "pronto",
+    "gasto": 0,
+    "quando": "2026-10-31T16:05:58",
+    "previa": "art\\ia\\previa\\chefe__parado_planta.png",
+    "arquivo": "game\\assets\\chefe\\parado_planta.png"
   },
   "chefe/parado_gelo": {
-    "situacao": "pendente"
+    "situacao": "pronto",
+    "gasto": 0,
+    "quando": "2026-10-31T16:05:58",
+    "previa": "art\\ia\\previa\\chefe__parado_gelo.png",
+    "arquivo": "game\\assets\\chefe\\parado_gelo.png"
   },
   "chefe/golpe_planta": {
-    "situacao": "pendente"
+    "situacao": "pronto",
+    "gasto": 0,
+    "quando": "2026-10-31T16:08:10",
+    "previa": "art\\ia\\previa\\chefe__golpe_planta.png",
+    "arquivo": "game\\assets\\chefe\\golpe_planta.png"
   },
   "chefe/mover_gelo": {
-    "situacao": "pendente"
+    "situacao": "pronto",
+    "gasto": 0,
+    "quando": "2026-10-31T16:17:06",
+    "previa": "art\\ia\\previa\\chefe__mover_gelo.png",
+    "arquivo": "game\\assets\\chefe\\mover_gelo.png"
   },
   "chefe/orbe_fogo": {
-    "situacao": "pendente"
+    "situacao": "pronto",
+    "gasto": 1.0,
+    "quando": "2026-10-31T16:09:19",
+    "previa": "art\\ia\\previa\\chefe__orbe_fogo.png",
+    "arquivo": "game\\assets\\chefe\\orbe_fogo.png"
   },
   "chefe/morrer": {
-    "situacao": "pendente"
+    "situacao": "pronto",
+    "gasto": 2.0,
+    "quando": "2026-10-31T16:22:19",
+    "previa": "art\\ia\\previa\\chefe__morrer.png",
+    "arquivo": "game\\assets\\chefe\\morrer.png"
   },
   "chefe/golpe_gelo": {
-    "situacao": "pendente"
+    "situacao": "pronto",
+    "gasto": 0,
+    "quando": "2026-10-31T16:08:09",
+    "previa": "art\\ia\\previa\\chefe__golpe_gelo.png",
+    "arquivo": "game\\assets\\chefe\\golpe_gelo.png"
   },
   "chefe/golpe_fogo": {
-    "situacao": "pendente"
+    "situacao": "pronto",
+    "gasto": 1.0,
+    "quando": "2026-10-31T16:08:09",
+    "previa": "art\\ia\\previa\\chefe__golpe_fogo.png",
+    "arquivo": "game\\assets\\chefe\\golpe_fogo.png"
   },
   "chefe/troca": {
-    "situacao": "pendente"
+    "situacao": "pronto",
+    "gasto": 1.0,
+    "quando": "2026-10-31T16:20:15",
+    "previa": "art\\ia\\previa\\chefe__troca.png",
+    "arquivo": "game\\assets\\chefe\\troca.png"
   },
   "chefe/orbe_planta": {
-    "situacao": "pendente"
+    "situacao": "pronto",
+    "gasto": 0,
+    "quando": "2026-10-31T16:09:19",
+    "previa": "art\\ia\\previa\\chefe__orbe_planta.png",
+    "arquivo": "game\\assets\\chefe\\orbe_planta.png"
   },
   "chefe/orbe_gelo": {
-    "situacao": "pendente"
+    "situacao": "pronto",
+    "gasto": 0,
+    "quando": "2026-10-31T16:09:19",
+    "previa": "art\\ia\\previa\\chefe__orbe_gelo.png",
+    "arquivo": "game\\assets\\chefe\\orbe_gelo.png"
   },
   "chefe/mover_planta": {
-    "situacao": "pendente"
+    "situacao": "pronto",
+    "gasto": 0,
+    "quando": "2026-10-31T16:18:17",
+    "previa": "art\\ia\\previa\\chefe__mover_planta.png",
+    "arquivo": "game\\assets\\chefe\\mover_planta.png"
   },
   "chefe/parado_fogo": {
-    "situacao": "pendente"
+    "situacao": "pronto",
+    "gasto": 1.0,
+    "quando": "2026-10-31T16:05:58",
+    "previa": "art\\ia\\previa\\chefe__parado_fogo.png",
+    "arquivo": "game\\assets\\chefe\\parado_fogo.png"
   },
   "chefe/mover_fogo": {
-    "situacao": "pendente"
+    "situacao": "pronto",
+    "gasto": 1.0,
+    "quando": "2026-10-31T16:17:06",
+    "previa": "art\\ia\\previa\\chefe__mover_fogo.png",
+    "arquivo": "game\\assets\\chefe\\mover_fogo.png"
+  },
+  "orbe_base": {
+    "situacao": "pronto",
+    "gasto": 1.0,
+    "quando": "2026-10-31T16:09:56",
+    "previa": "art\\ia\\previa\\orbe_base.png",
+    "arquivo": null
+  },
+  "chefe/orbe_voando_fogo": {
+    "situacao": "pronto",
+    "gasto": 1.0,
+    "quando": "2026-10-31T16:11:17",
+    "previa": "art\\ia\\previa\\chefe__orbe_voando_fogo.png",
+    "arquivo": "game\\assets\\chefe\\orbe_voando_fogo.png"
+  },
+  "chefe/orbe_voando_gelo": {
+    "situacao": "pronto",
+    "gasto": 0,
+    "quando": "2026-10-31T16:11:17",
+    "previa": "art\\ia\\previa\\chefe__orbe_voando_gelo.png",
+    "arquivo": "game\\assets\\chefe\\orbe_voando_gelo.png"
+  },
+  "chefe/orbe_voando_planta": {
+    "situacao": "pronto",
+    "gasto": 0,
+    "quando": "2026-10-31T16:11:17",
+    "previa": "art\\ia\\previa\\chefe__orbe_voando_planta.png",
+    "arquivo": "game\\assets\\chefe\\orbe_voando_planta.png"
+  },
+  "aviso_base": {
+    "situacao": "pronto",
+    "gasto": 1.0,
+    "quando": "2026-10-31T16:12:10",
+    "previa": "art\\ia\\previa\\aviso_base.png",
+    "arquivo": null
+  },
+  "chefe/aviso": {
+    "situacao": "pronto",
+    "gasto": 0,
+    "quando": "2026-10-31T17:40:29",
+    "previa": "art\\ia\\previa\\chefe__aviso.png",
+    "arquivo": "game\\assets\\chefe\\aviso.png"
+  },
+  "pilar_base": {
+    "situacao": "pronto",
+    "gasto": 1.0,
+    "quando": "2026-10-31T17:40:56",
+    "previa": "art\\ia\\previa\\pilar_base.png",
+    "arquivo": null
+  },
+  "chefe/pilar": {
+    "situacao": "pronto",
+    "gasto": 0,
+    "quando": "2026-10-31T17:40:56",
+    "previa": "art\\ia\\previa\\chefe__pilar.png",
+    "arquivo": "game\\assets\\chefe\\pilar.png"
+  },
+  "objetos/placa_pisada": {
+    "situacao": "pronto",
+    "gasto": 1.0,
+    "quando": "2026-10-31T16:26:34",
+    "previa": "art\\ia\\previa\\objetos__placa_pisada.png",
+    "arquivo": "game\\assets\\objetos\\placa_pisada.png"
+  },
+  "objetos/cadeado": {
+    "situacao": "pronto",
+    "gasto": 1.0,
+    "quando": "2026-10-31T16:27:01",
+    "previa": "art\\ia\\previa\\objetos__cadeado.png",
+    "arquivo": "game\\assets\\objetos\\cadeado.png"
+  },
+  "fonte_base": {
+    "situacao": "erro",
+    "erro": "a imagem veio com fundo (os cantos são opacos); refaça o item"
   }
 }

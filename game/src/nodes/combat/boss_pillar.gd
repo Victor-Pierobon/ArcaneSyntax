@@ -89,6 +89,8 @@ func rise() -> void:
 		mark_art.visible = false
 	if column_art:
 		column_art.visible = true
+		column_art.stop()  # o ArtLibrary já começa tocando: a subida recomeça agora (COM-096)
+		column_art.play()
 	else:
 		column.visible = true
 	set_deferred(&"monitoring", true)
